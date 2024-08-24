@@ -39,7 +39,7 @@ export default function Home() {
       <section id="about" className="max-w-7xl mx-auto py-20 px-4">
         <h2 className="text-3xl font-bold text-gray-800">About Me</h2>
         <p className="text-gray-600 mt-4">
-          I'm a Computer Science student at the University of Southern Mississippi, with a strong interest in software development and AI. I enjoy learning new technologies and applying them to real-world problems through coursework and personal projects.
+          I am a Computer Science student at the University of Southern Mississippi, with a strong interest in software development and AI. I enjoy learning new technologies and applying them to real-world problems through coursework and personal projects.
         </p>
         <p className="text-gray-600 mt-4">
           Outside of academics, I work on projects that let me explore web development, artificial intelligence, and cybersecurity. I'm always eager to expand my knowledge and take on new challenges.
