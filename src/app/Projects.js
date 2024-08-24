@@ -1,9 +1,9 @@
 "use client";
 import React from 'react';
 import Image from 'next/image'; // Import the Image component
-import destouch from './destouch.png';
-import emoki from './emoki.png';
-import Ramp_Project from './Ramp_Project.png';
+import destouch from '/destouch.png';
+import emoki from '/emoki.png';
+import Ramp_Project from '/Ramp_Project.png';
 
 const projects = [
   {
