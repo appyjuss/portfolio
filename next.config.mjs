@@ -1,23 +1,17 @@
-/** @type {import('next').NextConfig} */
-const nextConfig = {};
-
-export default nextConfig;
-
-// next.config.js
-module.exports = {
+// next.config.mjs
+export default {
     async headers() {
       return [
         {
-          source: '/(.*)',
+          source: '/(.*)',  // Applies this CSP to all routes
           headers: [
             {
               key: 'Content-Security-Policy',
-              value: "default-src 'self'; img-src 'self' data: https://appyjuss.github.io;",
+              value: "default-src 'self'; img-src * data: blob:;",  // Allows images from all sources, data URIs, and blob URIs
             },
           ],
         },
       ];
     },
   };
-  
   
