@@ -1,5 +1,6 @@
 "use client";
 import React from 'react';
+import Image from 'next/image'; // Import the Image component
 import destouch from './destouch.png';
 import emoki from './emoki.png';
 import Ramp_Project from './Ramp_Project.png';
@@ -7,19 +8,19 @@ import Ramp_Project from './Ramp_Project.png';
 const projects = [
   {
     title: "Effects of Postural Sway and Illumination on Affordance Perception",
-    image: Ramp_Project,
+    image: Ramp_Project, // Use imported image
     techStack: "Unity, C#, VR Development",
     alt: "Effects of Postural Sway and Illumination on Affordance Perception"
   },
   {
     title: "The Designers Touch",
-    image: destouch,
+    image: destouch, // Use imported image
     techStack: "React, Three.js, Firebase",
     alt: "The Designers Touch"
   },
   {
     title: "Emoki",
-    image: emoki,
+    image: emoki, // Use imported image
     techStack: "React, Node.js, Sentiment Analysis API",
     alt: "Emoki"
   }
@@ -32,7 +33,14 @@ export default function Projects() {
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-8">
         {projects.map((project, index) => (
           <div key={index} className="bg-white rounded-lg overflow-hidden">
-            <img src={project.image} alt={project.alt} className="w-full h-48 object-cover"/>
+            <Image 
+              src={project.image} 
+              alt={project.alt} 
+              className="w-full h-48 object-cover"
+              layout="responsive"
+              width={500}
+              height={300}
+            />
             <div className="p-6">
               <h3 className="text-xl font-bold text-gray-800">{project.title}</h3>
               <p className="text-gray-600 mt-2">{project.techStack}</p>
