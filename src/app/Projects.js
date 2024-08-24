@@ -1,22 +1,25 @@
 "use client";
 import React from 'react';
+import destouch from './destouch.png';
+import emoki from './emoki.png';
+import Ramp_Project from './Ramp_Project.png';
 
 const projects = [
   {
     title: "Effects of Postural Sway and Illumination on Affordance Perception",
-    image: "/Ramp_Project.png",
+    image: Ramp_Project,
     techStack: "Unity, C#, VR Development",
     alt: "Effects of Postural Sway and Illumination on Affordance Perception"
   },
   {
     title: "The Designers Touch",
-    image: "/destouch.png",
+    image: destouch,
     techStack: "React, Three.js, Firebase",
     alt: "The Designers Touch"
   },
   {
     title: "Emoki",
-    image: "/emoki.png",
+    image: emoki,
     techStack: "React, Node.js, Sentiment Analysis API",
     alt: "Emoki"
   }
