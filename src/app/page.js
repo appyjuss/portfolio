@@ -38,7 +38,7 @@ export default function Home() {
       <section className="about-section relative max-w-6xl mx-auto px-4 py-8 space-y-2 rounded-lg text-primaryText z-10">
         <h2 className="font-medium mt-2 text-primaryText text-xl font-heading">About Me</h2>
         <p className="text-primaryText">
-          As a full-time student, I'm dedicated to learning and applying new skills through hands-on projects. I'm eager to grow, contribute, and continuously improve in the field.
+          As a full-time student, I am dedicated to learning and applying new skills through hands-on projects. I am eager to grow, contribute, and continuously improve in the field.
         </p>
       </section>
 
