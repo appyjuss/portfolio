@@ -7,9 +7,9 @@ export default {
           headers: [
             {
               key: 'Content-Security-Policy',
-              value: "default-src 'self'; img-src * data: blob:;",  // Allows images from all sources, data URIs, and blob URIs
-            },
-          ],
+              value: "default-src 'self'; img-src * data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; connect-src 'self' https://github-contributions-api.jogruber.de;",
+            }
+          ]  
         },
       ];
     },

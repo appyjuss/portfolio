@@ -7,10 +7,12 @@ module.exports = {
   ],
   theme: {
     extend: {
-      backgroundImage: {
-        "gradient-radial": "radial-gradient(var(--tw-gradient-stops))",
-        "gradient-conic":
-          "conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))",
+      colors: {
+        primaryBg: '#1a1a1a', // Slightly lighter than black
+        primaryText: '#ffffff', // White text
+        secondaryText: '#cccccc', // Light gray text
+        accent: '#ff0000', // Accent color (e.g., red)
+        footerBg: '#2a2a2a', // Slightly lighter for the footer
       },
     },
   },

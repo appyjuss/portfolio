@@ -33,19 +33,21 @@ body {
   }
 }
 
-/* Blob styling */
-.blob {
-  position: fixed;
-  top: 50%;
-  left: 50%;
-  width: 200px; /* Size of the blob */
-  height: 200px;
-  background: radial-gradient(circle at center, rgba(255, 100, 150, 0.8), rgba(255, 100, 150, 0.3));
-  border-radius: 50%;
-  box-shadow: 0 0 30px 15px rgba(255, 100, 150, 0.5); /* Glowing effect */
-  pointer-events: none;
-  transform: translate(-50%, -50%);
-  transition: transform 0.1s ease-out;
-  /*z-index: -1; /* Ensure it stays in the background */
+
+/* styles/globals.css */
+.github-calendar-container .react-activity-calendar__footer {
+  display: none; /* Hides the footer text */
+}
+
+.github-calendar-container .react-activity-calendar__legend {
+  display: none; /* Hides the legend (Less, More) */
+}
+
+.github-calendar-container .react-activity-calendar__legend-month {
+  display: none; /* Hides the month labels */
+}
+
+.github-calendar-container .react-activity-calendar__header {
+  display: none; /* Hides the header text (contributions count) */
 }
 

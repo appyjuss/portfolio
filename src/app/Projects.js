@@ -1,26 +1,24 @@
 "use client";
 import React from 'react';
 import Image from 'next/image'; // Import the Image component
-import destouch from '/destouch.png';
-import emoki from '/emoki.png';
-import Ramp_Project from '/Ramp_Project.png';
 
 const projects = [
   {
     title: "Effects of Postural Sway and Illumination on Affordance Perception",
-    image: Ramp_Project, // Use imported image
+    image: "/Ramp_Project.png", // Correct path with leading slash
+
     techStack: "Unity, C#, VR Development",
     alt: "Effects of Postural Sway and Illumination on Affordance Perception"
   },
   {
     title: "The Designers Touch",
-    image: destouch, // Use imported image
+    image: "/destouch.png", // Correct path relative to the public directory
     techStack: "React, Three.js, Firebase",
     alt: "The Designers Touch"
   },
   {
     title: "Emoki",
-    image: emoki, // Use imported image
+    image: "/emoki.png", // Correct path relative to the public directory
     techStack: "React, Node.js, Sentiment Analysis API",
     alt: "Emoki"
   }
@@ -28,16 +26,15 @@ const projects = [
 
 export default function Projects() {
   return (
-    <section id="projects" className="max-w-7xl mx-auto py-20 px-4">
-      <h2 className="text-3xl font-bold text-gray-800">Projects</h2>
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-8">
+    <section id="projects" className="max-w-6xl mx-auto py-20 px-4">
+      <h2 className="font-medium text-primaryText text-xl font-heading">Projects</h2>
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-4">
         {projects.map((project, index) => (
           <div key={index} className="bg-white rounded-lg overflow-hidden">
             <Image 
               src={project.image} 
               alt={project.alt} 
               className="w-full h-48 object-cover"
-              layout="responsive"
               width={500}
               height={300}
             />
