@@ -51,3 +51,12 @@ body {
   display: none; /* Hides the header text (contributions count) */
 }
 
+.project-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-5px);
+  
+}
+

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import GitHubCalendar from 'react-github-calendar';
 
 function GitHubHeatMap() {
@@ -8,10 +8,10 @@ function GitHubHeatMap() {
     light: ['#e0e0e0', '#c6e48b', '#7bc96f', '#239a3b', '#196127'],  // Optional light theme
   };
 
+
+
   return (
-    <div
-      className="github-calendar-container flex justify-center items-center align-middle "
-    >
+    <div className="github-calendar-container flex justify-center items-center align-middle">
       <GitHubCalendar
         username="appyjuss"
         theme={colorTheme}
