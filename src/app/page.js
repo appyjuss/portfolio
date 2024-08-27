@@ -16,7 +16,7 @@ export default function Home() {
       {/* Hero Section */}
       <section className="relative max-w-6xl mx-auto px-4 py-8 space-y-2 rounded-lg text-primaryText z-10">
         <div>
-          <a href="/"><img alt="pratima-profile-picture" loading="eager" width="50" height="50" decoding="async" data-nimg="1" className="rounded-full" style={{ color: 'transparent' }} src='portfolio/profile.jpg' /></a>
+          <a href="/"><img alt="pratima-profile-picture" loading="eager" width="50" height="50" decoding="async" data-nimg="1" className="rounded-full" style={{ color: 'transparent' }} src='/portfolio/profile.jpg' /></a>
           <h1 className="font-medium mt-2 text-primaryText text-xl font-heading">Pratima Rajbanshi</h1>
           <p className="text-primaryText">BSc Computer Science at the University of Southern Mississippi</p>
           <p className="text-primaryText">USA</p>
