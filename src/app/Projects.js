@@ -2,29 +2,32 @@
 import React from 'react';
 import Image from 'next/image'; // Import the Image component
 
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH || '';
+
 const projects = [
   {
     title: "Effects of Postural Sway and Illumination on Affordance Perception",
-    image: "/Ramp_Project.png",
+    image: `${basePath}/Ramp_Project.png`,
     techStack: ["Unity", "C#", "VR Development"],
     alt: "Effects of Postural Sway and Illumination on Affordance Perception",
     description: "This project explores how postural sway and different illumination conditions affect affordance perception in a VR environment."
   },
   {
     title: "The Designers Touch",
-    image: "/destouch.png",
+    image: `${basePath}/destouch.png`,
     techStack: ["React", "Three.js", "Firebase"],
     alt: "The Designers Touch",
     description: "A web-based tool allowing users to design and visualize their creations on 3D models, integrating real-time rendering and Firebase for data management."
   },
   {
     title: "Emoki",
-    image: "/emoki.png",
+    image: `${basePath}/emoki.png`,
     techStack: ["React", "Node.js", "Sentiment Analysis API"],
     alt: "Emoki",
     description: "A platform that uses sentiment analysis to provide real-time emotional insights based on user inputs, helping users track and manage their emotions."
   }
 ];
+
 
 
 
