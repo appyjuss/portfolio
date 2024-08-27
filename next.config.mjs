@@ -1,5 +1,5 @@
-export default {
+module.exports = {
   output: 'export',
-  assetPrefix: '/portfolio/',
   basePath: '/portfolio',
+  assetPrefix: '/portfolio/',
 };
