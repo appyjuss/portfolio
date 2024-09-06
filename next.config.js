@@ -1,8 +1,10 @@
+const isProd = process.env.NODE_ENV === 'production';
+
 module.exports = {
   output: 'export',
-  basePath: '/portfolio',
-  assetPrefix: '/portfolio/',
+  basePath: isProd ? '/portfolio' : '',  // Set basePath only in production
+  assetPrefix: isProd ? '/portfolio/' : '',  // Set assetPrefix only in production
   env: {
-    NEXT_PUBLIC_BASE_PATH: '/portfolio',
+    NEXT_PUBLIC_BASE_PATH: isProd ? '/portfolio' : '',  // Conditionally set environment variable
   },
 };
