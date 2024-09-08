@@ -37,7 +37,7 @@ export default function Projects() {
           <div key={index} className="project-card overflow-hidden">
             {/* Conditionally wrap only the Emoki project with a Link */}
             {project.title === "Emoki" ? (
-              <Link href={`${basePath}/emoki`}>
+              <Link href={`/emoki`}>
 
                 <img 
                   src={project.image} 
