@@ -77,7 +77,7 @@ const Emoki = () => {
         <div className="p-8 max-w-md lg:max-w-xl text-center">
           <h2 className="text-2xl lg:text-4xl font-bold text-gray-900 mb-4">Objective & Goals</h2>
           <ul className="list-disc list-inside text-lg lg:text-2xl text-gray-700 space-y-2 lg:space-y-4">
-            <li>Enable real-time tracking and analysis of users' emotions.</li>
+            <li>Enable real-time tracking and analysis of users&apos; emotions.</li>
             <li>Help users better understand and manage their emotional well-being.</li>
           </ul>
         </div>
@@ -205,7 +205,7 @@ const Emoki = () => {
             allowFullScreen
           ></iframe>
         </div>
-</section>
+      </section>
 
 
     </div>
