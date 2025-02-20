@@ -35,7 +35,7 @@ const Emoki = () => {
                 height="80"
                 className="inline-block lg:w-40 lg:h-40"  // Make the logo bigger on larger screens
               />
-              <h1 className="text-5xl lg:text-7xl font-black">Emoki</h1>  {/* Larger text on larger screens */}
+              <h1 className="text-5xl lg:text-7xl text-gray-700 font-bold">Emoki</h1>  {/* Larger text on larger screens */}
             </div>
 
             {/* "Track Your Feelings, Improve Your Day" text */}
@@ -89,7 +89,7 @@ const Emoki = () => {
       <section className="bg-gradient-to-b from-pink-50 to-white py-8 lg:py-16 flex flex-col items-center justify-center">
         
         {/* Heading */}
-        <h1 className="text-3xl lg:text-5xl font-bold text-center mb-6 lg:mb-8">User Persona</h1>
+        <h1 className="text-3xl lg:text-3xl font-bold text-center mb-6 lg:mb-8 lg:text-3xl text-gray-700">User Persona</h1>
         
         {/* Profile Section */}
         <div className="p-6 max-w-md lg:max-w-5xl w-full lg:flex lg:space-x-12">
@@ -101,7 +101,7 @@ const Emoki = () => {
               alt="Sarah Reynolds"
               className="w-24 h-24 lg:w-40 lg:h-40 rounded-full object-cover mb-4"
             />
-            <h2 className="text-xl lg:text-3xl font-bold">Sarah Reynolds</h2>
+            <h2 className="text-xl lg:text-3xl font-bold text-gray-700">Sarah Reynolds</h2>
             <p className="text-blue-500 text-lg lg:text-xl">Marketing Manager</p>
 
             {/* About Section */}
@@ -156,7 +156,7 @@ const Emoki = () => {
       <section className="bg-white py-16 lg:py-24 px-4 flex flex-col items-center justify-center">
         
         {/* Section Title */}
-        <h1 className="text-3xl lg:text-5xl font-bold text-center mb-8 lg:mb-12">User Flow</h1>
+        <h1 className="text-3xl lg:text-3xl font-bold text-center mb-8 lg:mb-12 text-gray-700">User Flow</h1>
         
         {/* Image Container */}
         <div className="w-full max-w-4xl overflow-x-auto lg:overflow-visible">
@@ -175,7 +175,7 @@ const Emoki = () => {
         
         {/* Heading */}
         <div className="text-center mb-8 lg:mb-12">
-          <h1 className="text-3xl lg:text-5xl font-bold">Poppins</h1>
+          <h1 className="text-3xl lg:text-3xl font-bold text-gray-700">Poppins</h1>
           <p className="text-lg lg:text-2xl text-gray-500">Typeface</p>
         </div>
         
@@ -193,7 +193,7 @@ const Emoki = () => {
       {/* Figma Prototype Section */}
       <section className="bg-white py-16 flex flex-col items-center justify-center">
         {/* Section Title */}
-        <h1 className="text-3xl lg:text-5xl font-bold text-center mb-8 lg:mb-12">Prototype Preview</h1>
+        <h1 className="text-3xl lg:text-3xl font-bold text-center mb-8 lg:mb-12 text-gray-700">Prototype Preview</h1>
 
         {/* Figma Embed Container */}
         <div className="w-full max-w-6xl bg-white p-4  rounded-lg">
