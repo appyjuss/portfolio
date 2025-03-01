@@ -11,7 +11,7 @@ module.exports = {
         primaryBg: '#1a1a1a', // Slightly lighter than black
         primaryText: '#ffffff', // White text
         secondaryText: '#cccccc', // Light gray text
-        accent: '#ff0000', // Accent color (e.g., red)
+        accent: '#4a4a4a', // Accent color (e.g., grey)
         footerBg: '#2a2a2a', // Slightly lighter for the footer
       },
     },
