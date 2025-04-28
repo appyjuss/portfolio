@@ -11,7 +11,7 @@ export default function Research() {
 
       {/* Sidebar Navigation (Fixed Left) */}
       <aside className="fixed left-0 top-0 h-full w-64 bg-primaryBg shadow-lg p-6 z-20 hidden md:block">
-        <h2 className="text-xl font-bold mb-4">Research Sections</h2>
+        <h2 className="text-xl font-bold mb-4">Sections</h2>
         <nav className="flex flex-col space-y-4">
           <a href="#overview" className="text-primaryText hover:text-accent transition">Overview</a>
           <a href="#methodology-analysis" className="text-primaryText hover:text-accent transition">Methodology & Analysis</a>

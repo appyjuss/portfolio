@@ -50,14 +50,17 @@ const Firefront = () => {
 
       <div className="relative flex flex-col items-center justify-center w-full h-screen min-h-[600px] z-10 bg-white text-black px-4 lg:px-16 overflow-hidden lg:space-y-24">
         {/* Text Content */}
-        <div className="lg:w-1/2 w-full text-center ">
-          <h2 className="text-2xl lg:text-3xl font-bold text-gray-700">Survey Insights</h2>
-          <p className="text-xl lg:text-2xl text-gray-700 font-bold mt-2">Sample Space: 5</p>
-          <p className="text-lg lg:text-xl text-gray-700 mt-4 max-w-lg mx-auto lg:mx-0">
-            We conducted a survey to gather quantitative insights on evacuation challenges, 
-            focusing on preparedness, decision-making, and transportation barriers. 
-            This data directly shaped our solution.
-          </p>
+        <div className="w-full text-center flex flex-col items-center py-12">
+          <h2 className="text-4xl lg:text-3xl font-extrabold text-gray-800 mb-2">Survey Insights</h2>
+          <div className="w-20 h-1 bg-yellow-400 rounded-full mb-6"></div>
+          <span className="inline-block text-base lg:text-lg font-semibold px-4 py-1 rounded-full mb-6 shadow-none">Sample Space: 5</span>
+          <div className="bg-yellow-50 rounded-xl px-8 py-6 max-w-2xl mx-auto mb-10 border border-yellow-100">
+            <p className="text-lg lg:text-xl text-gray-700 leading-relaxed">
+              We conducted a survey to gather quantitative insights on evacuation challenges, 
+              focusing on preparedness, decision-making, and transportation barriers. 
+              This data directly shaped our solution.
+            </p>
+          </div>
         </div>
 
         {/* Survey Image (Responsive) */}
@@ -185,6 +188,17 @@ const Firefront = () => {
             src={`${basePath}/firefront/initial_ui.png`}  
             alt="initial_ui"
             className="min-w-[1000px] lg:min-w-full h-auto object-cover"
+          />
+        </div>
+      </section>
+
+      <section className="bg-white py-16 lg:py-24 px-4 flex flex-col items-center justify-center">
+        <h1 className="text-2xl lg:text-3xl font-bold text-center mb-8 lg:mb-12 text-gray-700">Final Screens</h1>
+        <div className="flex flex-col w-full max-w-4xl space-y-8">
+          <img 
+            src={`${basePath}/firefront/final_screens.png`}  
+            alt="Final Screens"
+            className="w-full h-auto object-cover "
           />
         </div>
       </section>
