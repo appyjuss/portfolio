@@ -1,46 +1,15 @@
 "use client";
 import React from "react";
 import Link from "next/link";
+import { projects as configProjects } from "./projects.config";
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
-const projects = [
-  {
-    title: "Effects of Postural Sway and Illumination on Affordance Perception",
-    image: `${basePath}/Ramp_Project.png`,
-    techStack: ["Unity", "C#", "VR Development"],
-    alt: "Effects of Postural Sway and Illumination on Affordance Perception",
-    description:
-      "This project explores how postural sway and different illumination conditions affect affordance perception in a VR environment.",
-    link: "/affordance_perception",
-  },
-  {
-    title: "The Designers Touch",
-    image: `${basePath}/destouch.png`,
-    techStack: ["React", "Three.js", "Firebase"],
-    alt: "The Designers Touch",
-    description:
-      "A web-based tool allowing users to design and visualize their creations on 3D models, integrating real-time rendering and Firebase for data management.",
-    link: "/designers_touch",
-  },
-  {
-    title: "Emoki",
-    image: `${basePath}/emoki.png`,
-    techStack: ["React", "Node.js", "Sentiment Analysis API"],
-    alt: "Emoki",
-    description:
-      "A platform that uses sentiment analysis to provide real-time emotional insights based on user inputs, helping users track and manage their emotions.",
-    link: "/emoki",
-  },
-  {
-    title: "Firefront",
-    image: `${basePath}/firefront.png`,
-    alt: "Firefront",
-    techStack: ["Figma", "UX Research", "Prototyping"],
-    link: "/firefront",
-    description: "A UI/UX project focused on designing an emergency evacuation coordination system, optimizing user experience for crisis management."
-  },
-];
+// Transform config projects to add basePath and keep all metadata
+const projects = configProjects.map((project) => ({
+  ...project,
+  image: `${basePath}${project.image}`,
+}));
 
 export default function Projects() {
   return (
