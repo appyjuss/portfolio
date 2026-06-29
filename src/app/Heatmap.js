@@ -4,8 +4,8 @@ import GitHubCalendar from 'react-github-calendar';
 function GitHubHeatMap() {
   // Define a theme with darker colors for non-contributed days
   const colorTheme = {
-    dark: ['#1a1a1a', '#484a49', '#808080', '#b5b5b5', '#e8e8e8'],  // Adjusted first color for non-contributions
-    light: ['#e0e0e0', '#c6e48b', '#7bc96f', '#239a3b', '#196127'],  // Optional light theme
+    dark: ['#1a1014', '#5c2c3a', '#a14d63', '#e08aa3', '#ffb7c5'],  // sakura ramp
+    light: ['#fde7ef', '#ffb7c5', '#ff8fb1', '#ff5d8f', '#c2185b'],
   };
 
 

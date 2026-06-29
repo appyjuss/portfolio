@@ -1,77 +1,47 @@
-"use client";
 import React from "react";
 import Link from "next/link";
+import { projects } from "./projectsData";
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
-const projects = [
-  {
-    title: "Effects of Postural Sway and Illumination on Affordance Perception",
-    image: `${basePath}/Ramp_Project.png`,
-    techStack: ["Unity", "C#", "VR Development"],
-    alt: "Effects of Postural Sway and Illumination on Affordance Perception",
-    description:
-      "This project explores how postural sway and different illumination conditions affect affordance perception in a VR environment.",
-    link: "/affordance_perception",
-  },
-  {
-    title: "The Designers Touch",
-    image: `${basePath}/destouch.png`,
-    techStack: ["React", "Three.js", "Firebase"],
-    alt: "The Designers Touch",
-    description:
-      "A web-based tool allowing users to design and visualize their creations on 3D models, integrating real-time rendering and Firebase for data management.",
-    link: "/designers_touch",
-  },
-  {
-    title: "Emoki",
-    image: `${basePath}/emoki.png`,
-    techStack: ["React", "Node.js", "Sentiment Analysis API"],
-    alt: "Emoki",
-    description:
-      "A platform that uses sentiment analysis to provide real-time emotional insights based on user inputs, helping users track and manage their emotions.",
-    link: "/emoki",
-  },
-  {
-    title: "Firefront",
-    image: `${basePath}/firefront.png`,
-    alt: "Firefront",
-    techStack: ["Figma", "UX Research", "Prototyping"],
-    link: "/firefront",
-    description: "A UI/UX project focused on designing an emergency evacuation coordination system, optimizing user experience for crisis management."
-  },
-];
-
 export default function Projects() {
   return (
-    <section id="projects" className="max-w-6xl mx-auto py-20 px-4">
-      <h2 className="font-medium text-primaryText text-xl font-heading">Projects</h2>
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-4">
-        {projects.map((project, index) => (
-          <Link key={index} href={project.link} className="block project-card overflow-hidden">
-            <img
-              src={project.image}
-              alt={project.alt}
-              className="w-full h-48 object-cover rounded-md"
-              width={500}
-              height={300}
-            />
-            <div className="pt-4">
-              <h3 className="font-medium mt-1 text-primaryText text-l font-heading">
-                {project.title}
+    <section id="projects" className="mt-4">
+      <p className="text-dimText text-xs mb-3">
+        # {projects.length} entries · click to open case study
+      </p>
+      <div className="proj-list">
+        {projects.map((project) => (
+          <Link
+            key={project.slug}
+            href={`/projects/${project.slug}`}
+            className="proj-row group"
+          >
+            <div className="min-w-0 flex-1">
+              <h3 className="font-medium text-primaryText text-base truncate">
+                <span className="text-sakura">~/</span>
+                {project.slug}
+                <span className="proj-arrow">{" →"}</span>
               </h3>
-              <p className="text-neutral-500 text-sm mt-2">{project.description}</p>
-              <div className="flex flex-wrap gap-1 mt-2">
-                {project.techStack.map((tech, techIndex) => (
-                  <span
-                    key={techIndex}
-                    className="text-primaryText border border-primaryText opacity-25 text-xs font-medium py-1 px-2 rounded-full"
-                  >
+              <div className="flex flex-wrap gap-2 mt-2">
+                {project.stack.map((tech, techIndex) => (
+                  <span key={techIndex} className="stack-pill">
                     {tech}
                   </span>
                 ))}
               </div>
+              <p className="text-secondaryText text-sm mt-2 leading-snug proj-desc">
+                <span className="comment"># </span>
+                {project.summary}
+              </p>
             </div>
+            <img
+              src={basePath + project.thumb}
+              alt={project.alt}
+              className="proj-thumb"
+              width={132}
+              height={84}
+            />
           </Link>
         ))}
       </div>

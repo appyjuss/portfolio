@@ -1,17 +1,22 @@
-import { Inter } from "next/font/google";
+import { JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 
-const inter = Inter({ subsets: ["latin"] });
+const mono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-mono",
+  display: "swap",
+});
 
 export const metadata = {
-  title: "Pratima Rajbanshi",
-  description: "Personal Portfolio",
+  title: "pratima@portfolio:~",
+  description:
+    "Pratima Rajbanshi — Computer Science student & builder. Woman in tech building bold things.",
 };
 
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body className={inter.className}>{children}</body>
+      <body className={`${mono.variable} font-mono`}>{children}</body>
     </html>
   );
 }
