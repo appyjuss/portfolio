@@ -37,6 +37,35 @@ function ProjectRow({ p }) {
   );
 }
 
+function ExperienceRow({ e }) {
+  return (
+    <div className="exp-item">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-3">
+        <h3 className="font-medium text-primaryText">
+          {e.role}
+          <span className="text-dimText"> @ </span>
+          <span className="text-petal">{e.org}</span>
+        </h3>
+        <span className="text-dimText text-xs whitespace-nowrap">{e.period}</span>
+      </div>
+      {e.stack?.length > 0 && (
+        <div className="flex flex-wrap gap-2 mt-2">
+          {e.stack.map((tech, i) => (
+            <span key={i} className="stack-pill">
+              {tech}
+            </span>
+          ))}
+        </div>
+      )}
+      <ul className="cs-ul mt-2">
+        {e.points.map((p, i) => (
+          <li key={i}>{p}</li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 function BookRow({ b }) {
   return (
     <div className="book-row">
@@ -92,6 +121,8 @@ export default function Explorer() {
           </p>
         ) : current.type === "projects" ? (
           current.items.map((p) => <ProjectRow key={p.slug} p={p} />)
+        ) : current.type === "experience" ? (
+          current.items.map((e, i) => <ExperienceRow key={i} e={e} />)
         ) : (
           current.items.map((b, i) => <BookRow key={i} b={b} />)
         )}

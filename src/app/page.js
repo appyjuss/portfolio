@@ -154,7 +154,7 @@ export default function Home() {
               </div>
             </section>
 
-            {/* ls — filterable sections (projects / books / …) */}
+            {/* ls — filterable sections (projects / experience / books / …) */}
             <Explorer />
 
             {/* end cursor */}
