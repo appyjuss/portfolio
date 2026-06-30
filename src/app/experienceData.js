@@ -22,6 +22,7 @@ export const experience = [
       "Automated Python/MATLAB/R pipelines over 10K+ trial records, replacing manual analysis and speeding publication.",
       "Built a 3-stage fixation-detection pipeline (closure → DP segmentation → I-DT) over 1,140 trials × 30 participants; cut over-merge 14% → 7%.",
     ],
+    projects: ["affordance_perception", "eye_tracking_pipeline"],
   },
   {
     role: "Software Engineer Intern",

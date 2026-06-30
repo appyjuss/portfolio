@@ -70,6 +70,19 @@ function ExperienceRow({ e }) {
           <li key={i}>{p}</li>
         ))}
       </ul>
+      {e.projects?.length > 0 && (
+        <p className="exp-related">
+          <span className="text-dimText">related: </span>
+          {e.projects.map((slug, i) => (
+            <span key={slug}>
+              {i > 0 && <span className="text-dimText"> · </span>}
+              <Link href={`/projects/${slug}`} className="exp-related-link">
+                ~/{slug}
+              </Link>
+            </span>
+          ))}
+        </p>
+      )}
     </div>
   );
 }
