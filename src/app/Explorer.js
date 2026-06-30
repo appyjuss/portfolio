@@ -26,13 +26,19 @@ function ProjectRow({ p }) {
           {p.summary}
         </p>
       </div>
-      <img
-        src={basePath + p.thumb}
-        alt={p.alt}
-        className="proj-thumb"
-        width={132}
-        height={84}
-      />
+      {p.thumb ? (
+        <img
+          src={basePath + p.thumb}
+          alt={p.alt}
+          className="proj-thumb"
+          width={132}
+          height={84}
+        />
+      ) : (
+        <div className="proj-thumb proj-thumb-ph" aria-hidden="true">
+          {"</>"}
+        </div>
+      )}
     </Link>
   );
 }

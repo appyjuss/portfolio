@@ -287,6 +287,15 @@ body {
 .proj-row:hover .proj-thumb {
   border-color: var(--sakura);
 }
+.proj-thumb-ph {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--sakura);
+  background: rgba(var(--accent-rgb), 0.06);
+  font-size: 0.95rem;
+  letter-spacing: 0.05em;
+}
 .stack-pill {
   color: var(--sakura);
   background: rgba(var(--accent-rgb), 0.1);

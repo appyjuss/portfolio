@@ -221,6 +221,94 @@ export const projects = [
       },
     ],
   },
+
+  {
+    slug: "passdts",
+    title: "PassDTS — AI Travel Authorization",
+    stack: ["React", "FastAPI", "PostgreSQL", "LangChain"],
+    alt: "PassDTS AI travel authorization workflow",
+    summary:
+      "An AI travel-authorization workflow — RBAC dashboard, FastAPI + LangChain agents, and a Postgres state machine for auditable approvals.",
+    tagline: "Auditable AI agents for travel-authorization workflows.",
+    sections: [
+      {
+        title: "overview",
+        body: "A travel-request authorization platform that pairs a React/RBAC dashboard with FastAPI + LangChain agents and a Postgres state machine, keeping every automated approval auditable.",
+      },
+      {
+        title: "what i built",
+        bullets: [
+          "React/RBAC dashboard on a FastAPI backend with a Postgres state machine for auditable approvals.",
+          "A FastAPI workflow with agents for routing, approvals, notifications, and document handling.",
+          "Structured extraction, schema checks, and confidence gating on LLM outputs — cutting manual entry ~70% in tests.",
+          "Human-in-the-loop checkpoints (approvals, escalations, fallbacks) to keep agent automation auditable.",
+        ],
+      },
+    ],
+  },
+
+  {
+    slug: "plantview",
+    title: "PlantView — Plant Disease Detection",
+    stack: ["ResNet", "Flask", "PostgreSQL", "Redis", "WebSockets", "Docker"],
+    alt: "PlantView plant disease detection",
+    summary:
+      "A plant-disease detector — a ResNet served behind Flask with hybrid sync/async inference over Redis + WebSockets.",
+    tagline: "Deep-learning plant-disease detection with hybrid inference.",
+    sections: [
+      {
+        title: "overview",
+        body: "A multi-class plant-disease classifier: a ResNet trained on PlantVillage, served behind Flask with hybrid inference and real-time results over WebSockets.",
+      },
+      {
+        title: "what i built",
+        bullets: [
+          "Trained and evaluated a ResNet on PlantVillage for multi-class disease ID, with preprocessing + augmentation.",
+          "Hybrid inference behind Flask: synchronous for uploads, asynchronous via Redis + RQ for batches, streamed over WebSockets.",
+          "Reworked Postgres + queueing patterns to cut end-to-end latency ~25% under burst load; Docker-ized for reproducible deploys.",
+        ],
+      },
+    ],
+  },
+
+  {
+    slug: "batch_id_cards",
+    title: "Batch ID Card Generator",
+    stack: ["TypeScript", "React", "Express", "BullMQ", "Redis", "Docker"],
+    alt: "Batch ID card generation service",
+    summary:
+      "An event-driven service that bulk-generates ID cards from CSV — Redis-backed BullMQ workers with real-time job tracking.",
+    tagline: "Bulk CSV-to-ID-card generation, queued and tracked in real time.",
+    sections: [
+      {
+        title: "overview",
+        body: "A full-stack TypeScript service for bulk image processing — a React form feeds CSV rows to Redis-backed BullMQ workers that generate ID cards, with real-time job-status updates.",
+      },
+      {
+        title: "what i built",
+        bullets: [
+          "TypeScript full-stack app (React + Express + Redis-backed BullMQ workers) for bulk image processing, containerized with Docker.",
+          "Responsive React form + REST integration for bulk CSV-to-card generation with real-time job-status updates.",
+        ],
+      },
+    ],
+  },
+
+  {
+    slug: "code_graph_rag",
+    title: "code-graph-rag (Open Source)",
+    stack: ["CLI Tooling", "Docker", "Memgraph"],
+    alt: "code-graph-rag open source contribution",
+    summary:
+      "Open-source contribution — a CLI health-check (Docker, Memgraph, keys, deps) merged into code-graph-rag (PR #262).",
+    tagline: "An open-source CLI health-check for setup reliability.",
+    sections: [
+      {
+        title: "contribution",
+        body: "Open-sourced a CLI health-check that validates Docker, Memgraph, API keys, and dependencies before a run — improving setup reliability. Merged as PR #262 into code-graph-rag.",
+      },
+    ],
+  },
 ];
 
 export const getProject = (slug) => projects.find((p) => p.slug === slug);
