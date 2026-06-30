@@ -52,49 +52,34 @@ export default async function ProjectPage({ params }) {
     <div className="min-h-screen">
       <ProjectTopBar name={project.slug} />
 
-      <div className="max-w-3xl mx-auto px-4 py-10 sm:py-14">
-        <div className="terminal-window">
-          <div className="terminal-bar">
-            <span className="terminal-dot dot-rose" />
-            <span className="terminal-dot dot-blossom" />
-            <span className="terminal-dot dot-petal" />
-            <span className="terminal-title truncate">
-              ~/projects/{project.slug}/README.md
+      <div className="max-w-3xl mx-auto px-4 py-8 sm:py-12">
+        <p className="prompt text-sm">
+          <span className="prompt-path">:~$ </span>
+          <span className="prompt-cmd">cat README.md</span>
+        </p>
+
+        <h1 className="cs-title">{project.title}</h1>
+        {project.tagline && <p className="cs-p mt-2">{project.tagline}</p>}
+
+        <div className="flex flex-wrap gap-2 mt-3">
+          {project.stack.map((tech, i) => (
+            <span key={i} className="stack-pill">
+              {tech}
             </span>
-          </div>
-
-          <div className="p-5 sm:p-8">
-            <p className="prompt text-sm">
-              <span className="prompt-path">:~$ </span>
-              <span className="prompt-cmd">cat README.md</span>
-            </p>
-
-            <h1 className="cs-title">{project.title}</h1>
-            {project.tagline && (
-              <p className="cs-p mt-2">{project.tagline}</p>
-            )}
-
-            <div className="flex flex-wrap gap-2 mt-3">
-              {project.stack.map((tech, i) => (
-                <span key={i} className="stack-pill">
-                  {tech}
-                </span>
-              ))}
-            </div>
-
-            {project.hero && (
-              <img
-                src={basePath + project.hero}
-                alt={project.alt}
-                className="cs-img"
-              />
-            )}
-
-            {project.sections?.map((s, i) => (
-              <Section key={i} s={s} />
-            ))}
-          </div>
+          ))}
         </div>
+
+        {project.hero && (
+          <img
+            src={basePath + project.hero}
+            alt={project.alt}
+            className="cs-img"
+          />
+        )}
+
+        {project.sections?.map((s, i) => (
+          <Section key={i} s={s} />
+        ))}
       </div>
     </div>
   );

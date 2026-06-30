@@ -8,18 +8,18 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        // Sakura terminal palette
-        primaryBg: '#0d0a0c',    // plum-tinted near-black
-        panelBg: '#141016',      // terminal window surface
-        primaryText: '#f5e9ee',  // soft blossom-white
-        secondaryText: '#b58aa0',// muted mauve
-        dimText: '#7d5e6d',      // comments / prompts dim
-        sakura: '#efb3ca',       // soft pastel blossom
-        sakuraBold: '#e493b0',   // muted rose accent
-        petal: '#f8dde8',        // pale petal
-        accent: '#e493b0',       // accent (kept for back-compat)
-        border: '#3a2630',       // hairline border
-        footerBg: '#141016',
+        // Sakura terminal palette — driven by CSS variables for theming
+        primaryBg: 'var(--bg)',
+        panelBg: 'var(--panel)',
+        primaryText: 'var(--text)',
+        secondaryText: 'var(--secondary)',
+        dimText: 'var(--dim)',
+        sakura: 'var(--sakura)',
+        sakuraBold: 'var(--sakura-bold)',
+        petal: 'var(--petal)',
+        accent: 'var(--sakura-bold)',
+        border: 'var(--border)',
+        footerBg: 'var(--panel)',
       },
       fontFamily: {
         mono: ['var(--font-mono)', 'ui-monospace', 'monospace'],

@@ -6,6 +6,7 @@ import SakuraTree from "./SakuraTree";
 import Petals from "./Petals";
 import useContributions from "./useContributions";
 import flowerArt from "./flowerArt";
+import ThemeToggle from "./ThemeToggle";
 
 const fmt = (n) => n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 
@@ -61,6 +62,7 @@ export default function Home() {
             <span className="terminal-dot dot-blossom" />
             <span className="terminal-dot dot-petal" />
             <span className="terminal-title">pratima@portfolio: ~</span>
+            <ThemeToggle />
           </div>
 
           {/* terminal body */}
