@@ -316,7 +316,7 @@ export const projects = [
   {
     slug: "eye_tracking_pipeline",
     title: "Eye-Tracking Analysis Pipeline",
-    stack: ["Python", "pandas", "NumPy", "R"],
+    stack: ["Python", "pandas", "NumPy", "R", "PowerShell"],
     alt: "Eye-tracking analysis pipeline",
     summary:
       "Turns raw, noisy eye-tracker recordings into clean, analysis-ready data — automatically, for every participant in a study.",
@@ -324,32 +324,32 @@ export const projects = [
     sections: [
       {
         title: "overview",
-        body: "Eye-tracking studies capture thousands of tiny eye movements per person. This pipeline takes those raw, noisy recordings and turns them into clean, organized data a researcher can actually work with — automatically, for every participant in the study.",
+        body: "Eye-tracking studies record thousands of gaze samples per second. This pipeline ingests the raw recordings, segments them into trials, detects fixations, and emits clean per-trial data for analysis — automatically, across every participant.",
       },
       {
         title: "the problem",
-        body: "A raw eye-tracker session is one long, messy recording: full of blinks and noise, with no clear markers for where each task starts or ends. Sorting it out by hand is slow, tedious, and easy to get wrong.",
+        body: "A raw session is one continuous recording with no trial boundaries, punctuated by blinks and tracker dropouts. The study encodes each trial start as a deliberate ~2-second eye closure, but noise and variable timing make those boundaries hard to recover by hand.",
       },
       {
-        title: "what it does",
+        title: "how it works",
         bullets: [
-          "Automatically splits each long recording into the individual tasks a participant completed.",
-          "Finds the moments a person's gaze actually settled on something, and measures how long.",
-          "Flags shaky or low-quality recordings so bad data doesn't quietly skew the results.",
-          "Compiles everything into a single master spreadsheet, ready for analysis.",
+          "Stage 1 — Closure detection: smooths per-sample tracker confidence and flags sustained eye closures (2s+) as candidate trial boundaries.",
+          "Stage 2 — Trial segmentation: a dynamic-programming selector picks the 20 start closures that best fit the expected timing (each start ≥ previous + reaction time + 2s rest), minimizing variance from the median rest interval with a two-pass dynamic target.",
+          "Stage 3 — Fixation detection: an I-DT (dispersion-threshold) detector runs over eye-open samples per trial (dispersion ≤ 0.02, min duration 0.1s), emitting fixation count, mean duration, sample count, mean confidence, and a segmentation-fit score per trial.",
         ],
       },
       {
-        title: "making sure it's right",
+        title: "validation & correctness",
         bullets: [
-          "Double-checks its results against the eye-tracker's own software to confirm the numbers hold up.",
-          "Built-in safety checks catch data-entry mistakes before they reach the final results.",
-          "Marks recordings that look broken or unreliable for a human to review.",
+          "Cross-validated per-trial fixation counts and durations against Pupil Labs' own detector (Pupil Player) to confirm agreement.",
+          "Tuning dispersion/duration toward Pupil-Labs-like parameters cut fixation over-merging from 14% to 7%.",
+          "Atomic master-sheet writes with byte-integrity verification caught 4 decimal-point typos that had inflated reaction times 100×.",
+          "Sessions with high segmentation variance (fit score > 500) are auto-flagged for manual review.",
         ],
       },
       {
-        title: "impact",
-        body: "Built for a university perception research lab, it replaced slow manual analysis across roughly 1,100 trials and 30 participants — getting clean, trustworthy data into researchers' hands far faster.",
+        title: "scale & tooling",
+        body: "Python (pandas / NumPy) for the core pipeline, R for parameter sweeps and segmentation diagnostics, and a PowerShell runner to batch across participants — ~1,100 trials over 30 participants, replacing slow manual analysis.",
       },
     ],
   },
