@@ -89,21 +89,47 @@ export const projects = [
   {
     slug: "designers_touch",
     title: "The Designers Touch",
-    stack: ["React", "Three.js", "Firebase"],
+    stack: ["Medusa.js", "Next.js", "PostgreSQL", "Stripe", "Three.js", "Konva"],
     thumb: "/destouch.png",
     hero: "/destouch.png",
-    alt: "The Designers Touch 3D design tool",
+    alt: "The Designers Touch commerce platform",
     summary:
-      "A web-based tool to design and visualize creations on 3D models, with real-time rendering and Firebase.",
-    tagline: "Design and visualize your creations on real 3D models, live.",
+      "A custom end-to-end commerce platform for a printing & design studio — headless backend, Next.js storefront, and an in-browser design tool.",
+    tagline:
+      "From browser design studio to checkout — a custom commerce platform for a real printing & design business.",
     sections: [
       {
         title: "overview",
-        body: "A web-based tool allowing users to design and visualize their creations on 3D models, integrating real-time rendering and Firebase for data management.",
+        body: "An end-to-end e-commerce platform built for a real printing & design business. Three parts work together: a headless Medusa commerce backend, a Next.js storefront with Stripe checkout, and a browser-based design studio where customers create and preview print-ready artwork.",
+      },
+      {
+        title: "architecture",
+        bullets: [
+          "Backend — headless Medusa.js (Node) commerce engine on PostgreSQL, with custom modules and server-side PDF generation (pdfkit) for print and order artifacts.",
+          "Storefront — Next.js 15 (App Router) using the Medusa JS SDK, Stripe payments, and Tailwind / Medusa UI.",
+          "Design Studio — a Next.js app pairing a Konva 2D canvas with a React Three Fiber / Three.js 3D preview.",
+        ],
+      },
+      {
+        title: "design studio",
+        body: "The studio lets customers design products and visualize them in real time — 2D editing on a Konva canvas, live 3D mockups via Three.js, and print-ready PDF export.",
+        bullets: [
+          "State management with undo / redo via Zustand + zundo.",
+          "Local drafts persisted to IndexedDB; uploaded assets stored in Vercel Blob.",
+          "Print-ready export with pdf-lib; connected to Medusa through its JS SDK.",
+        ],
+      },
+      {
+        title: "engineering challenges",
+        bullets: [
+          "Designing a clean contract between the canvas editor and the commerce backend so a design becomes an orderable, fulfillable product.",
+          "Keeping 2D canvas state and the 3D preview in sync without dropping frames.",
+          "Generating accurate, print-ready output (bleed, dimensions) from browser-created artwork.",
+        ],
       },
       {
         title: "status",
-        body: "Case study in progress — full write-up coming soon.",
+        body: "Actively in development — the Medusa backend runs on Render and the Next.js storefront deploys on Vercel, with the design studio as the next milestone on the roadmap.",
       },
     ],
   },

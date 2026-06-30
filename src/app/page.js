@@ -1,7 +1,7 @@
 "use client";
 import React from "react";
 import { Linkedin, Github, Mail } from "lucide-react";
-import Projects from "./Projects";
+import Explorer from "./Explorer";
 import SakuraTree from "./SakuraTree";
 import Petals from "./Petals";
 import useContributions from "./useContributions";
@@ -154,11 +154,8 @@ export default function Home() {
               </div>
             </section>
 
-            {/* ls projects/ */}
-            <section>
-              <Prompt cmd="ls projects/" />
-              <Projects />
-            </section>
+            {/* ls — filterable sections (projects / books / …) */}
+            <Explorer />
 
             {/* end cursor */}
             <div>
