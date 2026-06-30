@@ -312,6 +312,47 @@ export const projects = [
       },
     ],
   },
+
+  {
+    slug: "eye_tracking_pipeline",
+    title: "Eye-Tracking Analysis Pipeline",
+    stack: ["Python", "pandas", "NumPy", "R"],
+    alt: "Eye-tracking analysis pipeline",
+    summary:
+      "Turns raw, noisy eye-tracker recordings into clean, analysis-ready data — automatically, for every participant in a study.",
+    tagline: "Turning raw eye-tracker recordings into clean, research-ready data.",
+    sections: [
+      {
+        title: "overview",
+        body: "Eye-tracking studies capture thousands of tiny eye movements per person. This pipeline takes those raw, noisy recordings and turns them into clean, organized data a researcher can actually work with — automatically, for every participant in the study.",
+      },
+      {
+        title: "the problem",
+        body: "A raw eye-tracker session is one long, messy recording: full of blinks and noise, with no clear markers for where each task starts or ends. Sorting it out by hand is slow, tedious, and easy to get wrong.",
+      },
+      {
+        title: "what it does",
+        bullets: [
+          "Automatically splits each long recording into the individual tasks a participant completed.",
+          "Finds the moments a person's gaze actually settled on something, and measures how long.",
+          "Flags shaky or low-quality recordings so bad data doesn't quietly skew the results.",
+          "Compiles everything into a single master spreadsheet, ready for analysis.",
+        ],
+      },
+      {
+        title: "making sure it's right",
+        bullets: [
+          "Double-checks its results against the eye-tracker's own software to confirm the numbers hold up.",
+          "Built-in safety checks catch data-entry mistakes before they reach the final results.",
+          "Marks recordings that look broken or unreliable for a human to review.",
+        ],
+      },
+      {
+        title: "impact",
+        body: "Built for a university perception research lab, it replaced slow manual analysis across roughly 1,100 trials and 30 participants — getting clean, trustworthy data into researchers' hands far faster.",
+      },
+    ],
+  },
 ];
 
 export const getProject = (slug) => projects.find((p) => p.slug === slug);
