@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import ProjectTopBar from "../../ProjectTopBar";
-import { projects, getProject } from "../../projectsData";
+import { projects, getProject, SHOW_PROJECT_IMAGES } from "../../projectsData";
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
@@ -26,7 +26,7 @@ function Section({ s }) {
           ))}
         </ul>
       )}
-      {s.img && (
+      {SHOW_PROJECT_IMAGES && s.img && (
         <img src={basePath + s.img} alt={s.alt || s.title || ""} className="cs-img" />
       )}
       {s.embed && (
@@ -69,7 +69,7 @@ export default async function ProjectPage({ params }) {
           ))}
         </div>
 
-        {project.hero && (
+        {SHOW_PROJECT_IMAGES && project.hero && (
           <img
             src={basePath + project.hero}
             alt={project.alt}

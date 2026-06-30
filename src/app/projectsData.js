@@ -1,3 +1,6 @@
+// TEMP: project images are buggy — set to true to bring them back everywhere.
+export const SHOW_PROJECT_IMAGES = false;
+
 // Single source of truth for all projects.
 // The home list and the /projects/[slug] detail page both read from here.
 // Image paths are stored WITHOUT basePath; components prepend it.

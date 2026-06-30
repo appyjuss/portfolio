@@ -2,6 +2,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { collections } from "./collections";
+import { SHOW_PROJECT_IMAGES } from "./projectsData";
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
@@ -26,19 +27,20 @@ function ProjectRow({ p }) {
           {p.summary}
         </p>
       </div>
-      {p.thumb ? (
-        <img
-          src={basePath + p.thumb}
-          alt={p.alt}
-          className="proj-thumb"
-          width={132}
-          height={84}
-        />
-      ) : (
-        <div className="proj-thumb proj-thumb-ph" aria-hidden="true">
-          {"</>"}
-        </div>
-      )}
+      {SHOW_PROJECT_IMAGES &&
+        (p.thumb ? (
+          <img
+            src={basePath + p.thumb}
+            alt={p.alt}
+            className="proj-thumb"
+            width={132}
+            height={84}
+          />
+        ) : (
+          <div className="proj-thumb proj-thumb-ph" aria-hidden="true">
+            {"</>"}
+          </div>
+        ))}
     </Link>
   );
 }
