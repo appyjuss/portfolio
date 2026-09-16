@@ -1,15 +1,21 @@
 // Work & research experience (sourced from master résumé).
 export const experience = [
   {
+    role: "Full-Stack Engineer",
+    org: "illumibot",
+    period: "May 2026 – Present",
+    stack: ["AWS", "TypeScript", "Python"],
+    points: [
+      "Actively building product features and the cloud infrastructure behind them, supporting engineering work across the company.",
+    ],
+  },
+  {
     role: "Software Developer Associate",
     org: "ArroyoDev",
-    period: "Feb 2026 – Present",
+    period: "Feb 2026 – May 2026",
     stack: ["TypeScript", "Next.js", "React", "Supabase", "PostgreSQL", "GCP"],
     points: [
-      "Shipped a real-time TypeScript PWA (500+ users, 60 concurrent) on Supabase Realtime, backed by 9 Postgres tables and 10 RLS migrations.",
-      "Built a Next.js 16 LMS used by 2,000+ trainees with Server Actions, SSR content, and a 0-dependency component system.",
-      "Migrated the storefront payments Square → Stripe Checkout with zero downtime and idempotent, server-verified order processing.",
-      "Set up multi-platform deploys (Vercel, GCP Cloud Run, Firebase) with CI/CD via GitHub Actions; stood up Vitest with 69 tests.",
+      "Shipped a HIPAA-aligned training platform to 2,000+ trainees with PHI blocked at the save path and 58 Vitest cases, and migrated the storefront payments Square → Stripe Checkout with zero downtime.",
     ],
   },
   {
