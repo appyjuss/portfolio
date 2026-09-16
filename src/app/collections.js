@@ -1,10 +1,12 @@
 import { projects } from "./projectsData";
 import { experience } from "./experienceData";
+import { certs } from "./certsData";
 
 // Categories shown in the home "ls" explorer. Add more here (e.g. writing,
 // talks) and they appear as filter tabs automatically.
 //
 // Book shape: { title, author, note? }
+// Cert shape: see certsData.js
 export const collections = [
   {
     key: "projects",
@@ -17,6 +19,12 @@ export const collections = [
     label: "experience",
     type: "experience",
     items: experience,
+  },
+  {
+    key: "certs",
+    label: "certs",
+    type: "certs",
+    items: certs,
   },
   {
     key: "books",

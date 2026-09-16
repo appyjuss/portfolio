@@ -3,6 +3,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { collections } from "./collections";
 import { SHOW_PROJECT_IMAGES } from "./projectsData";
+import { certStatus } from "./certsData";
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
@@ -87,6 +88,62 @@ function ExperienceRow({ e }) {
   );
 }
 
+function CertCard({ c }) {
+  const { state, label } = certStatus(c);
+  const src = c.badge
+    ? c.badge.startsWith("http")
+      ? c.badge
+      : basePath + c.badge
+    : null;
+
+  const body = (
+    <>
+      <div className="cert-frame">
+        {src ? (
+          <img
+            src={src}
+            alt={c.alt || `${c.name} certificate`}
+            className="cert-art"
+            loading="lazy"
+          />
+        ) : (
+          <span className="cert-art-ph" aria-hidden="true">
+            {c.issuer.slice(0, 2).toUpperCase()}
+          </span>
+        )}
+      </div>
+
+      <h3 className="cert-name">{c.name}</h3>
+      <p className="cert-meta">
+        {c.issuer}
+        <span className="text-dimText"> · </span>
+        {c.issued}
+        {c.short && (
+          <>
+            <span className="text-dimText"> · </span>
+            {c.short}
+          </>
+        )}
+      </p>
+      {label && <p className={`cert-status is-${state}`}>{label}</p>}
+      {c.verify && <span className="cert-verify">verify</span>}
+    </>
+  );
+
+  return c.verify ? (
+    <a
+      href={c.verify}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={`cert-card is-${state}`}
+    >
+      {body}
+    </a>
+  ) : (
+    <div className={`cert-card is-${state}`}>{body}</div>
+  );
+}
+
 function BookRow({ b }) {
   return (
     <div className="book-row">
@@ -135,7 +192,15 @@ export default function Explorer() {
         # {current.items.length} {current.items.length === 1 ? "entry" : "entries"}
       </p>
 
-      <div className="proj-list">
+      <div
+        className={
+          current.items.length === 0
+            ? ""
+            : current.type === "certs"
+              ? "cert-grid"
+              : "proj-list"
+        }
+      >
         {current.items.length === 0 ? (
           <p className="text-dimText text-sm py-8 text-center">
             # nothing here yet — coming soon
@@ -144,6 +209,8 @@ export default function Explorer() {
           current.items.map((p) => <ProjectRow key={p.slug} p={p} />)
         ) : current.type === "experience" ? (
           current.items.map((e, i) => <ExperienceRow key={i} e={e} />)
+        ) : current.type === "certs" ? (
+          current.items.map((c, i) => <CertCard key={c.verify || c.name || i} c={c} />)
         ) : (
           current.items.map((b, i) => <BookRow key={i} b={b} />)
         )}

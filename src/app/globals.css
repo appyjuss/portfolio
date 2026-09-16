@@ -22,6 +22,7 @@
   --overlay-rgb: 8, 5, 7;
   --scroll-thumb: #3a2630;
   --scroll-thumb-hover: #5c3a48;
+  --badge-plate: rgba(255, 255, 255, 0.055);
 }
 
 [data-theme="light"] {
@@ -42,6 +43,7 @@
   --overlay-rgb: 60, 30, 42;
   --scroll-thumb: #e6c2d0;
   --scroll-thumb-hover: #cf5b85;
+  --badge-plate: rgba(36, 24, 32, 0.035);
 }
 
 html {
@@ -341,6 +343,128 @@ body {
   }
 }
 
+/* ---------- Certification wall ---------- */
+/* The certificates are full-colour artwork in someone else's palette, so each
+   one is framed and bounded: colour reads as a pinned artifact on the wall
+   rather than as decoration bleeding into the sakura page. */
+.cert-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.1rem;
+  padding-top: 1rem;
+}
+
+.cert-card {
+  display: flex;
+  flex-direction: column;
+  padding: 0.85rem 0.85rem 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: rgba(var(--panel-rgb), 0.5);
+  color: inherit;
+  transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+}
+
+a.cert-card:hover,
+a.cert-card:focus-visible {
+  border-color: var(--sakura);
+  background: rgba(var(--accent-rgb), 0.06);
+  transform: translateY(-2px);
+}
+a.cert-card:focus-visible {
+  outline: 2px solid var(--sakura);
+  outline-offset: 2px;
+}
+
+/* Letter-landscape, matching the source certificates. */
+.cert-frame {
+  aspect-ratio: 1.32 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--badge-plate);
+  transition: border-color 0.2s ease;
+}
+a.cert-card:hover .cert-frame,
+a.cert-card:focus-visible .cert-frame {
+  border-color: var(--sakura);
+}
+
+.cert-art {
+  width: 100%;
+  height: 100%;
+  /* Square Credly badges and landscape certificates share one frame size;
+     contain letterboxes the square ones onto the plate instead of cropping. */
+  object-fit: contain;
+  display: block;
+  transition: filter 0.2s ease;
+}
+/* An expired credential reads as history, not as a current claim. */
+.cert-card.is-expired .cert-art {
+  filter: grayscale(1);
+  opacity: 0.55;
+}
+
+.cert-art-ph {
+  color: var(--sakura);
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.cert-name {
+  margin-top: 0.7rem;
+  font-size: 0.86rem;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--text);
+  text-wrap: balance;
+}
+
+.cert-meta {
+  margin-top: 0.25rem;
+  font-size: 0.74rem;
+  line-height: 1.4;
+  color: var(--dim);
+}
+
+.cert-status {
+  margin-top: 0.25rem;
+  font-size: 0.7rem;
+  color: var(--dim);
+}
+.cert-status.is-expiring {
+  color: var(--sakura-bold);
+}
+.cert-status.is-expired {
+  color: var(--dim);
+  text-decoration: line-through;
+}
+
+.cert-verify {
+  align-self: flex-start;
+  margin-top: 0.5rem;
+  font-size: 0.72rem;
+  color: var(--muted);
+  border-bottom: 1px dotted var(--border);
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+a.cert-card:hover .cert-verify,
+a.cert-card:focus-visible .cert-verify {
+  color: var(--sakura);
+  border-color: var(--sakura);
+}
+
+@media (max-width: 640px) {
+  .cert-grid {
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 0.8rem;
+  }
+}
+
 /* ---------- Project page sticky top bar ---------- */
 .proj-topbar {
   position: sticky;
@@ -588,6 +712,10 @@ body {
   .petal,
   .cursor {
     animation: none;
+  }
+  a.cert-card:hover,
+  a.cert-card:focus-visible {
+    transform: none;
   }
   .petal {
     display: none;
