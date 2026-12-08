@@ -17,6 +17,16 @@
 
 export const certs = [
   {
+    name: "AWS Certified Cloud Practitioner",
+    short: "CLF-C02",
+    issuer: "Amazon Web Services",
+    issued: "2026-09",
+    expires: "2029-09",
+    badge: "/certs/aws-cloud-practitioner.png",
+    alt: "AWS Certified Cloud Practitioner badge",
+    verify: "https://www.credly.com/badges/b101b578-5f9d-459a-9692-a2411319a17e/public_url",
+  },
+  {
     name: "AWS Certified AI Practitioner",
     short: "AIF-C01",
     issuer: "Amazon Web Services",

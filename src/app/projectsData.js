@@ -6,10 +6,15 @@ export const SHOW_PROJECT_IMAGES = false;
 // Image paths are stored WITHOUT basePath; components prepend it.
 //
 // Section block shape: { title?, body?, bullets?[], img?, alt?, embed? }
+//
+// Optional per-project links, rendered as buttons on the detail page:
+//   live   — a running deployment anyone can open
+//   source — the public repository
 
 export const projects = [
   {
     slug: "affordance_perception",
+    source: "https://github.com/appyjuss/Ramp_Light",
     title:
       "Effects of Postural Sway and Illumination on Affordance Perception",
     stack: ["Unity", "C#", "VR Development"],
@@ -276,6 +281,7 @@ export const projects = [
 
   {
     slug: "batch_id_cards",
+    source: "https://github.com/appyjuss/idcard-app",
     title: "Batch ID Card Generator",
     stack: ["TypeScript", "React", "Express", "BullMQ", "Redis", "Docker"],
     alt: "Batch ID card generation service",
@@ -299,6 +305,7 @@ export const projects = [
 
   {
     slug: "code_graph_rag",
+    source: "https://github.com/appyjuss/code-graph-rag",
     title: "code-graph-rag (Open Source)",
     stack: ["CLI Tooling", "Docker", "Memgraph"],
     alt: "code-graph-rag open source contribution",

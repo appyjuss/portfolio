@@ -69,6 +69,31 @@ export default async function ProjectPage({ params }) {
           ))}
         </div>
 
+        {(project.live || project.source) && (
+          <div className="flex flex-wrap gap-3 mt-5">
+            {project.live && (
+              <a
+                className="cs-link"
+                href={project.live}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                live demo
+              </a>
+            )}
+            {project.source && (
+              <a
+                className="cs-link"
+                href={project.source}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                source
+              </a>
+            )}
+          </div>
+        )}
+
         {SHOW_PROJECT_IMAGES && project.hero && (
           <img
             src={basePath + project.hero}
